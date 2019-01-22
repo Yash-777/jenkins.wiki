@@ -57,6 +57,12 @@ HTTPS client authentication: [j_acegi_security_check](https://wiki.jenkins-ci.or
 
 You can use any Java stuff and library you need for the business logic. The plugin UIs are implemented in [**`Jelly`**](http://commons.apache.org/proper/commons-jelly/).
 
+ * [Setting Up Environment](https://wiki.jenkins.io/display/JENKINS/Plugin+tutorial)
+
+ * Creating a New Plugin
 ```
 mvn archetype:generate -Dfilter=io.jenkins.archetypes:empty-plugin
 ```
+
+
+
