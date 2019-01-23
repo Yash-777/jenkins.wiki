@@ -18,9 +18,16 @@ start cmd.exe /c E:\Jenkins_TestNG\run.bat
 ```
 
 Batch file Source:
-```
+```bat
 set classpath=bin;lib\*;
 java org.testng.TestNG testng.xml
-(OR)
-java -cp bin;lib/* org.testng.TestNG testng.xml
+REM (OR)
+REM java -cp bin;lib/* org.testng.TestNG testng.xml
+```
+
+Code Structure:
+```
+ProjectName
+	bin/.class files
+	lib/.jar files
 ```
