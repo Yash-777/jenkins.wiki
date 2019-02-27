@@ -6,6 +6,10 @@ Jenkins Version details contains in this file `.jenkins\jenkins.install.InstallU
 The easiest way to execute Jenkins is through the built in Jetty servlet container. You can execute Jenkins like this: <sup>[Stack Post](https://stackoverflow.com/a/15265306/5081877)</sup>
 ```cmd
 java -jar jenkins.war --httpPort=9090
+
+http://localhost:9090/
+User Name: Yash
+Password : Yash777
 ```
 
 ---
