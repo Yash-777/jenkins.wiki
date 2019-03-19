@@ -37,14 +37,27 @@ This setup wizard takes you through are a few quick "one-off" steps to unlock Je
 
 	*************************************************************
 	```
+
+    ![](https://raw.githubusercontent.com/Yash-777/jenkins/master/Wiki_Images/InitialStart.png)
+
      Browse to `http://localhost:8080` (or whichever port you configured for Jenkins when installing it) and wait until the Unlock Jenkins page appears.
 
-     <img src="https://jenkins.io/doc/book/resources/tutorials/setup-jenkins-01-unlock-jenkins-page.jpg" alt="Unlock Jenkins page" width="600px" height="350px">
+     ![](https://raw.githubusercontent.com/Yash-777/jenkins/master/Wiki_Images/GettingStarted.png)
+
+    After completing initial setup you can access the Jenkins dashboard through below specified URL's.
+
+    ![](https://github.com/Yash-777/jenkins/blob/master/Wiki_Images/DashBoard.png?raw=true)
+
+    Add the global configurations here... like `JAVA_HOME` to use specific JDk to a JOB.
+`MAVEN_HOME` POM binary, `ANT_HOME`  for build and dependency automation.
+    ![](https://raw.githubusercontent.com/Yash-777/jenkins/master/Wiki_Images/Global_Configurations.png)
+    
 
 #### Configuring [https certificates](https://wiki.jenkins.io/display/JENKINS/Starting+and+Accessing+Jenkins#StartingandAccessingJenkins-ConfiguringhttpscertificateswithWindows) with Windows
 
 ```cmd
-C:\Program Files (x86)\Jenkins\jre\bin>keytool -import -alias jenkins -trustcacerts -file response_from_digicert.p7b -keystore keystore
+C:\Program Files (x86)\Jenkins\jre\bin>
+keytool -import -alias jenkins -trustcacerts -file response_from_digicert.p7b -keystore keystore
 Enter keystore password:
 Certificate reply was installed in keystore
 ```
@@ -65,3 +78,16 @@ Securing Jenkins on Tomcat `$TOMCAT_HOME/conf/tomcat-users.xml`
 <user username="Yash" password="Yash777" roles="jenkins"/>
 ```
 JENKINS_URL: Full URL of Jenkins, like `http://server:port/jenkins/` (note: only available if Jenkins URL set in system configuration) `http://localhost:8088/jenkins/configure`
+
+#### Remote Access API:
+```
+username      - When security is enabled on Jenkins, the username you want to use to authenticate
+api-token     - Can be obtained from http://<hostname>:<port>/<prefix>/user/<username>/configure
+
+http://<username>:<api-token>@<hostname>:<port>/<prefix>/job/<job-name>/build?token=<Token Name>
+
+http://Yash: eeca7672e9d48100f015e361b2622cb0@localhost:8088/jenkins/job/Yash_Job_Project/build?token=authorizedToken_build&cause=mybuildNotes_message
+```
+
+**API TOKEN**: every user automatically gets an API token. You can see this value from `http://your.jenkins.server/me/configure`. This page also allows you to get new API token as needed. It can be then submitted to Jenkins via BASIC authentication when making an HTTP request.
+
