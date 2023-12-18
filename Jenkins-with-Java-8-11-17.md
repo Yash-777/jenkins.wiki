@@ -282,16 +282,13 @@ def flywayScript() {
   echo "=================================== flywayScript - start()"
 
   //=====================================================================================
-  // Building FLYWAY
+  // Building FLYWAY GroovyScript-[DB = return["CM": "Clean DB", "CMWP": "Clean DB with Plans", "M": "Upgrade"]]
   //=====================================================================================
   echo "destination : ${ENVIRONMENT_TO_DEPLOY}"
   echo "FLYWAY Host IP : ${env.FLYWAY_HOST}"
   echo "Client : ${env.CLIENT}"
   echo "Environment : ${env.ENVIRONMENT}"
 
-          // if (env.CLEANDB_WITH_PLANS.toBoolean()) {
-          //       executePostmanCollection('vwpltm');
-          // }
   if (params['DB'] != null && params['DB'].equals('CMWP').toBoolean()) {
     def timestamp = getTimestamp('UTC', 'YYYYMMdd-HHmmss');
     echo ">> Maven Goal: flyway:clean flyway:migrate, Timestamp: ${timestamp}"
@@ -403,3 +400,50 @@ def getTimestamp(timeZone, pattern) {
 }
   ```
 </details>
+
+-----
+
+#### [JDKs used in Jenkins](https://www.jenkins.io/doc/book/platform-information/support-policy-java/)
+
+> Supported Java versions: If you install an unsupported Java version, your Jenkins controller will not run
+
+| Supported Java versions | Long term support (LTS) release |
+| :-- | :-- |
+| Java 8, Java 11, or Java 17 | 2.346.1 (June 2022) |
+| Java 8 or Java 11 | 2.164.1 (March 2019) |
+
+> Using Active Choices with Scriptler scripts
+
+#### Active Choices Parameter: Configuration Options [(Example 01)](https://plugins.jenkins.io/uno-choice/#plugin-content-active-choices-parameter-configuration-options-example-01)
+
+The script must return a **`java.util.List`**(`KeyAndDisplay`), an Array or a **`java.util.Map`**(`key:DisplayValue`), as in the example below:
+
+```
+Environment - return["dev": "Dev","qa": "QA" , "uat": "UAT"]
+Environment - return [Dev, QA, UAT, PROD, PROD2]
+
+CountryName - return ["pl": "Poland", "ind", "India"]
+CountryName - return ["pl", "ind"]
+```
+
+![](https://cdn.jsdelivr.net/gh/jenkinsci/active-choices-plugin@master/docs/images/004.gif)
+
+#### Active Choices Reactive Parameter: Configuration Options [Example 2](https://plugins.jenkins.io/uno-choice/#plugin-content-active-choices-reactive-parameter-configuration-options-example-02)
+
+```
+if ( CountryName == "pl" ) {
+  return ["PL_Option_1", "PL_Option_2"]
+} else if ( CountryName == "ind" ) {
+  return ["IND_Option_1", "IND_Option_2"]
+}
+```
+
+![](https://cdn.jsdelivr.net/gh/jenkinsci/active-choices-plugin@master/docs/images/008.gif)
+
+#### [Git Parameter](https://plugins.jenkins.io/git-parameter/)
+
+This plugin allows you to assign git branch, tag, pull request or revision number as parameter in your builds.
+
+Important! There is no need to set up anything special in plugin settings. This plugin will read GIT SCM configuration from your projects. This plugin used directly the `Git Plugin` and `Git Client Plugin`.
+
+![](https://cdn.jsdelivr.net/gh/jenkinsci/git-parameter-plugin@master/docs/images/image2018-9-20_22-0-7.png)
