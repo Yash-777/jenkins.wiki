@@ -38,12 +38,24 @@ This page is where your Jenkins jobs will be displayed. To get started, you can 
 > [Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
 
 Simple groovy script <sup>[codebeautify.org](https://codebeautify.org/javaviewer/cbacc095)</sup>
-```javascript
+```groovy
 pipeline {
     //Execute the Pipeline, or stage, on any available agent. For example: agent any
     agent any
+    environment { 
+        CC = 'clang'
+    }
     tools {
         maven 'apache-maven-3.0.1' 
+    }
+    triggers {
+        cron('H */4 * * 1-5')
+    }
+    parameters {
+        string(name: 'PERSON', defaultValue: 'Mr Jenkins', description: 'Who should I say hello to?')
+        booleanParam(name: 'TOGGLE', defaultValue: true, description: 'Toggle this value')
+        choice(name: 'CHOICE', choices: ['One', 'Two', 'Three'], description: 'Pick something')
+        password(name: 'PASSWORD', defaultValue: 'SECRET', description: 'Enter a password')
     }
     stages {
         stage('Example') {
@@ -54,13 +66,33 @@ pipeline {
             }
             steps {
                 echo 'Hello World'
+                echo "Hello ${params.PERSON}"
             }
         }
-
-
+        stage('Example Deploy') {
+            when {
+                expression { BRANCH_NAME ==~ /(production|staging)/ }
+                anyOf {
+                    environment name: 'DEPLOY_TO', value: 'production'
+                    environment name: 'DEPLOY_TO', value: 'staging'
+                }
+            }
+            steps {
+                echo 'Deploying'
+            }
+        }
+    }
+    post { 
+        always { 
+            echo 'I will always say Hello again!'
+        }
+        success {}
+        failure {}
     }
 }
 ```
+
+The post section defines one or more additional [steps](https://www.jenkins.io/doc/book/pipeline/syntax/#declarative-steps) that are run upon the completion of a Pipeline’s or stage’s run (depending on the location of the post section within the Pipeline). post can support any of the following [post-condition](https://www.jenkins.io/doc/book/pipeline/syntax/#post-conditions) blocks: `always`, `changed`, `fixed`, `regression`, `aborted`, `failure`, `success`, `unstable`, `unsuccessful`, and `cleanup`.
 
 ----
 
